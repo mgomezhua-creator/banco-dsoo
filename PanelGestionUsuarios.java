@@ -113,8 +113,9 @@ public class PanelGestionUsuarios extends JPanel {
         btnEliminar.setEnabled(haySeleccion);
     }
 
+    // ---------------------------------------------------------------
     //  Acciones (todas verifican primero que quien actua sea Administrador)
-  
+    // ---------------------------------------------------------------
 
     private void registrar() {
         if (!esAdministrador()) return;
@@ -171,9 +172,15 @@ public class PanelGestionUsuarios extends JPanel {
         // Si se va a DESACTIVAR, se protegen la sesion actual y al ultimo administrador
         if (u.isEstado() && !puedeQuedarInactivoOEliminado(u, "desactivar")) return;
 
-        u.setEstado(!u.isEstado());
+        // Se guarda en la base de datos (setEstado sobre el objeto solo cambiaba la copia en memoria)
+        boolean nuevoEstado = !u.isEstado();
+        if (!banco.cambiarEstadoUsuario(u.getNombreUsuario(), nuevoEstado)) {
+            JOptionPane.showMessageDialog(this, "No se pudo cambiar el estado: el usuario ya no existe.");
+            actualizar();
+            return;
+        }
         JOptionPane.showMessageDialog(this, "El usuario " + u.getNombreUsuario() + " ahora está "
-                + (u.isEstado() ? "ACTIVO." : "INACTIVO."));
+                + (nuevoEstado ? "ACTIVO." : "INACTIVO."));
         actualizar();
         seleccionarUsuario(u.getNombreUsuario());   // se mantiene la fila elegida para poder revertir
     }
@@ -203,9 +210,9 @@ public class PanelGestionUsuarios extends JPanel {
         actualizar();
     }
 
-    
+    // ---------------------------------------------------------------
     //  Auxiliares
-    
+    // ---------------------------------------------------------------
 
     /** Control de acceso: solo un UsuarioAdministrador con sesion abierta puede continuar. */
     private boolean esAdministrador() {
