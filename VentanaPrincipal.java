@@ -91,8 +91,13 @@ public class VentanaPrincipal extends JFrame {
     //  Usuarios y control de acceso (Lab 03)
     // =====================================================================
 
-    /** Usuarios de prueba: uno de cada tipo y uno inactivo (para demostrar que no puede ingresar). */
+    /**
+     * Usuarios de prueba: uno de cada tipo y uno inactivo (para demostrar que no puede ingresar).
+     * Con la base de datos, banco.sql ya los inserta; esto solo los crea si la tabla esta VACIA
+     * (asi un usuario eliminado por el Administrador no reaparece al reiniciar el programa).
+     */
     private void cargarUsuariosPorDefecto() {
+        if (!banco.getUsuarios().isEmpty()) return;
         banco.agregarUsuario(new UsuarioCliente("cliente", "1234", true));
         banco.agregarUsuario(new UsuarioEmpleado("empleado", "1234", true));
         banco.agregarUsuario(new UsuarioAdministrador("admin", "admin123", true));
@@ -487,6 +492,15 @@ public class VentanaPrincipal extends JFrame {
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new VentanaPrincipal().setVisible(true));
+        SwingUtilities.invokeLater(() -> {
+            try {
+                new VentanaPrincipal().setVisible(true);
+            } catch (RuntimeException ex) {
+                // Si MySQL esta apagado o falta banco.sql, se avisa en vez de cerrar el programa sin explicacion
+                JOptionPane.showMessageDialog(null, ex.getMessage(),
+                        "No se pudo iniciar el sistema", JOptionPane.ERROR_MESSAGE);
+                System.exit(1);
+            }
+        });
     }
 }

@@ -1,0 +1,4 @@
+Aqui va el driver de MySQL: mysql-connector-j-8.x.x.jar
+Descarga: https://dev.mysql.com/downloads/connector/j/  ->  "Platform Independent" -> ZIP -> copiar el .jar a esta carpeta.
+En VS Code: panel "JAVA PROJECTS" -> "Referenced Libraries" -> boton "+" -> elegir el .jar.
+(No se incluye porque no se puede descargar desde el entorno donde se preparo esto.)
