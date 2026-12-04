@@ -6,7 +6,7 @@ import java.util.Locale;
 import java.util.function.Consumer;
 
 /*
-Laboratorio 3: DSOO(Lab F)
+Laboratorio Final: DSOO(Lab F)
 Docente: EDWAR ABRIL SAIRE PERALTA
 Integrantes:
 -MELANY YARITZA GOMEZ HUAMAN
@@ -91,11 +91,7 @@ public class VentanaPrincipal extends JFrame {
     //  Usuarios y control de acceso (Lab 03)
     // =====================================================================
 
-    /**
-     * Usuarios de prueba: uno de cada tipo y uno inactivo (para demostrar que no puede ingresar).
-     * Con la base de datos, banco.sql ya los inserta; esto solo los crea si la tabla esta VACIA
-     * (asi un usuario eliminado por el Administrador no reaparece al reiniciar el programa).
-     */
+    /** Solo crea los usuarios de prueba si la tabla esta vacia (banco.sql ya los inserta). */
     private void cargarUsuariosPorDefecto() {
         if (!banco.getUsuarios().isEmpty()) return;
         banco.agregarUsuario(new UsuarioCliente("cliente", "1234", true));
@@ -496,7 +492,6 @@ public class VentanaPrincipal extends JFrame {
             try {
                 new VentanaPrincipal().setVisible(true);
             } catch (RuntimeException ex) {
-                // Si MySQL esta apagado o falta banco.sql, se avisa en vez de cerrar el programa sin explicacion
                 JOptionPane.showMessageDialog(null, ex.getMessage(),
                         "No se pudo iniciar el sistema", JOptionPane.ERROR_MESSAGE);
                 System.exit(1);

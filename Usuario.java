@@ -78,5 +78,5 @@ public abstract class Usuario {
     public String toString() {
         return mostrarDatos();
     }
-    public String getContrasena() { return contrasena; }
+    
 }
